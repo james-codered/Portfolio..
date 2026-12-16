@@ -1,0 +1,6 @@
+{
+  "name": "James Samuel — AI-Powered Digital Assistant",
+  "description": "Reliable digital support, document preparation, online research, PDF analysis, spreadsheet organization, and practical workflow automation by James Samuel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
