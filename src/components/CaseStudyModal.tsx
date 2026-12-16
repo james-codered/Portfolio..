@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { X, ArrowUpRight } from 'lucide-react';
+import { X, ArrowUpRight, FileText } from 'lucide-react';
 import type { ProjectItem } from '../data/portfolioData';
 import { ProjectVisualPreview } from './ProjectPreviews';
 
@@ -7,9 +7,15 @@ interface CaseStudyModalProps {
   project: ProjectItem | null;
   onClose: () => void;
   onInquire: (projectTitle: string) => void;
+  onOpenFullReport?: () => void;
 }
 
-export function CaseStudyModal({ project, onClose, onInquire }: CaseStudyModalProps) {
+export function CaseStudyModal({
+  project,
+  onClose,
+  onInquire,
+  onOpenFullReport,
+}: CaseStudyModalProps) {
   useEffect(() => {
     if (!project) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -116,17 +122,32 @@ export function CaseStudyModal({ project, onClose, onInquire }: CaseStudyModalPr
             <p className="text-sm text-[#52555C]">
               Need similar structure or careful review for your own files?
             </p>
-            <button
-              type="button"
-              onClick={() => {
-                onClose();
-                onInquire(project.title);
-              }}
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#141517] text-[#F7F5F0] text-sm font-medium hover:bg-[#2A2D32] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <span>Discuss a Similar Task</span>
-              <ArrowUpRight className="w-4 h-4 text-[#C9A45C]" aria-hidden="true" />
-            </button>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              {project.id === 'business-pdf-analysis' && onOpenFullReport && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onOpenFullReport();
+                  }}
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-[#141517] text-[#141517] text-sm font-medium hover:bg-[#EFECE4] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <FileText className="w-4 h-4 text-[#9A7836]" aria-hidden="true" />
+                  <span>Read Full 7-Section Report</span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  onInquire(project.title);
+                }}
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#141517] text-[#F7F5F0] text-sm font-medium hover:bg-[#2A2D32] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <span>Discuss a Similar Task</span>
+                <ArrowUpRight className="w-4 h-4 text-[#C9A45C]" aria-hidden="true" />
+              </button>
+            </div>
           </div>
         </div>
       </div>

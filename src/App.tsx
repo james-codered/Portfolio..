@@ -12,11 +12,13 @@ import {
   Mail,
   Menu,
   MessageSquare,
+  Phone,
   Workflow,
   X,
 } from 'lucide-react';
 import {
   ABOUT_CONTENT,
+  BUSINESS_REPORT_CASE_STUDY,
   HERO_PILLARS,
   PROCESS_STEPS,
   PROFILE_CONFIG,
@@ -29,6 +31,7 @@ import {
 import { ProjectVisualPreview } from './components/ProjectPreviews';
 import { CaseStudyModal } from './components/CaseStudyModal';
 import { InquiryModal } from './components/InquiryModal';
+import { BusinessReportViewer } from './components/BusinessReportViewer';
 
 const FILTER_OPTIONS: { id: ProjectFilterGroup; label: string }[] = [
   { id: 'all', label: 'All Work' },
@@ -76,13 +79,13 @@ function PortraitArea() {
 
   if (hasPhoto) {
     return (
-      <div className="relative w-full h-full min-h-[340px] lg:min-h-[460px] rounded-2xl overflow-hidden border border-[#E0DBD0] bg-[#141517]">
+      <div className="relative w-full h-full min-h-[380px] sm:min-h-[440px] lg:min-h-[480px] max-h-[560px] rounded-2xl overflow-hidden border border-[#2A2C30] bg-[#141517]">
         <img
           src={PROFILE_CONFIG.portraitImage}
           alt={PROFILE_CONFIG.portraitAlt}
           referrerPolicy="no-referrer"
           onError={() => setImgError(true)}
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover object-top"
         />
       </div>
     );
@@ -140,6 +143,7 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeFilter, setActiveFilter] = useState<ProjectFilterGroup>('all');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [reportOpen, setReportOpen] = useState(false);
   const [inquiryOpen, setInquiryOpen] = useState(false);
   const [inquiryTopic, setInquiryTopic] = useState('');
   const [copiedContact, setCopiedContact] = useState<string | null>(null);
@@ -472,6 +476,29 @@ export default function App() {
               </div>
             </div>
 
+            {/* Featured Independent Business Report Highlight */}
+            <div className="mb-8 p-6 sm:p-8 rounded-2xl bg-[#EFECE4] border border-[#D8D2C5] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div className="max-w-2xl space-y-2">
+                <p className="text-xs font-mono text-[#9A7836] uppercase tracking-wider">
+                  {BUSINESS_REPORT_CASE_STUDY.classification}
+                </p>
+                <h3 className="font-serif text-2xl sm:text-[1.75rem] font-medium text-[#0B0C0D]">
+                  {BUSINESS_REPORT_CASE_STUDY.reportTitle}
+                </h3>
+                <p className="text-sm text-[#3E4148] leading-relaxed">
+                  A full 7-section demonstration report covering Executive Summary, Background &amp; Scope, Analysis &amp; Findings, Identified Challenges, Practical Recommendations, Limitations &amp; Assumptions, and Conclusion—grounded strictly in the portfolio workflows below.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setReportOpen(true)}
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#141517] text-[#F7F5F0] text-sm font-medium hover:bg-[#2A2D32] transition-colors whitespace-nowrap shrink-0 self-start lg:self-center cursor-pointer"
+              >
+                <FileText className="w-4 h-4 text-[#C9A45C]" aria-hidden="true" />
+                <span>Read Full 7-Section Report</span>
+              </button>
+            </div>
+
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               {filteredProjects.map((project) => (
                 <article
@@ -517,14 +544,26 @@ export default function App() {
                       {project.toolsUsed.join(' · ')}
                     </p>
 
-                    <button
-                      type="button"
-                      onClick={() => setSelectedProject(project)}
-                      className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-[#EFECE4] text-[#141517] text-xs font-medium hover:bg-[#141517] hover:text-[#F7F5F0] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                    >
-                      <span>Inspect Case Study</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                    </button>
+                    <div className="flex flex-wrap items-center gap-2 shrink-0">
+                      {project.id === 'business-pdf-analysis' && (
+                        <button
+                          type="button"
+                          onClick={() => setReportOpen(true)}
+                          className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#141517] text-[#141517] text-xs font-medium hover:bg-[#141517] hover:text-[#F7F5F0] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                        >
+                          <FileText className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>Full Report</span>
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProject(project)}
+                        className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-[#EFECE4] text-[#141517] text-xs font-medium hover:bg-[#141517] hover:text-[#F7F5F0] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                      >
+                        <span>Inspect Case Study</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </button>
+                    </div>
                   </div>
                 </article>
               ))}
@@ -671,40 +710,100 @@ export default function App() {
                 </button>
               </div>
 
-              <div className="lg:col-span-5 space-y-4">
-                {/* Email Contact Placeholder */}
-                <div className="p-5 rounded-xl bg-[#141517] border border-[#26282D] flex items-center justify-between gap-4">
+              <div className="lg:col-span-5 space-y-3.5">
+                {/* Gmail / Email Contact */}
+                <div className="p-4 sm:p-5 rounded-xl bg-[#141517] border border-[#26282D] flex items-center justify-between gap-4">
                   <div className="min-w-0">
-                    <p className="text-xs font-mono text-[#C9A45C] mb-1">Email Contact</p>
-                    {PROFILE_CONFIG.contact.emailConfigured ? (
-                      <a
-                        href={`mailto:${PROFILE_CONFIG.contact.email}`}
-                        className="text-sm font-medium text-[#F7F5F0] hover:underline truncate block"
-                      >
-                        {PROFILE_CONFIG.contact.email}
-                      </a>
-                    ) : (
-                      <p className="text-sm text-[#D4D6DB] truncate">
-                        {PROFILE_CONFIG.contact.email}{' '}
-                        <span className="text-xs text-[#8B8E94]">(Placeholder)</span>
-                      </p>
-                    )}
+                    <p className="text-xs font-mono text-[#C9A45C] mb-1">Email (Gmail)</p>
+                    <a
+                      href={`mailto:${PROFILE_CONFIG.contact.email}`}
+                      className="text-sm font-medium text-[#F7F5F0] hover:underline truncate block"
+                    >
+                      {PROFILE_CONFIG.contact.email}
+                    </a>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <a
+                      href={`mailto:${PROFILE_CONFIG.contact.email}`}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#2B2E34] text-xs text-[#D4D6DB] hover:border-[#C9A45C] hover:text-[#F7F5F0] transition-colors"
+                    >
+                      <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Email</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => handleCopyValue('email', PROFILE_CONFIG.contact.email)}
+                      aria-label="Copy email address"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#2B2E34] text-xs text-[#D4D6DB] hover:border-[#C9A45C] hover:text-[#F7F5F0] transition-colors cursor-pointer"
+                    >
+                      {copiedContact === 'email' ? (
+                        <Check className="w-3.5 h-3.5 text-[#C9A45C]" aria-hidden="true" />
+                      ) : (
+                        <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                      )}
+                      <span>{copiedContact === 'email' ? 'Copied' : 'Copy'}</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Phone Number */}
+                <div className="p-4 sm:p-5 rounded-xl bg-[#141517] border border-[#26282D] flex items-center justify-between gap-4">
+                  <div className="min-w-0">
+                    <p className="text-xs font-mono text-[#C9A45C] mb-1">Phone</p>
+                    <a
+                      href={`tel:${PROFILE_CONFIG.contact.phone}`}
+                      className="text-sm font-mono font-medium text-[#F7F5F0] hover:underline truncate block"
+                    >
+                      {PROFILE_CONFIG.contact.phone}
+                    </a>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <a
+                      href={`tel:${PROFILE_CONFIG.contact.phone}`}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#2B2E34] text-xs text-[#D4D6DB] hover:border-[#C9A45C] hover:text-[#F7F5F0] transition-colors"
+                    >
+                      <Phone className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Call</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => handleCopyValue('phone', PROFILE_CONFIG.contact.phone)}
+                      aria-label="Copy phone number"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#2B2E34] text-xs text-[#D4D6DB] hover:border-[#C9A45C] hover:text-[#F7F5F0] transition-colors cursor-pointer"
+                    >
+                      {copiedContact === 'phone' ? (
+                        <Check className="w-3.5 h-3.5 text-[#C9A45C]" aria-hidden="true" />
+                      ) : (
+                        <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                      )}
+                      <span>{copiedContact === 'phone' ? 'Copied' : 'Copy'}</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* WhatsApp */}
+                <div className="p-4 sm:p-5 rounded-xl bg-[#141517] border border-[#26282D] flex items-center justify-between gap-4">
+                  <div className="min-w-0">
+                    <p className="text-xs font-mono text-[#C9A45C] mb-1">WhatsApp</p>
+                    <p className="text-sm font-mono font-medium text-[#F7F5F0] truncate">
+                      {PROFILE_CONFIG.contact.whatsapp}
+                    </p>
                   </div>
                   <button
                     type="button"
-                    onClick={() => handleCopyValue('email', PROFILE_CONFIG.contact.email)}
-                    aria-label="Copy email address"
+                    onClick={() => handleCopyValue('whatsapp', PROFILE_CONFIG.contact.whatsapp)}
+                    aria-label="Copy WhatsApp number"
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#2B2E34] text-xs text-[#D4D6DB] hover:border-[#C9A45C] hover:text-[#F7F5F0] transition-colors shrink-0 cursor-pointer"
                   >
-                    {copiedContact === 'email' ? (
+                    {copiedContact === 'whatsapp' ? (
                       <>
                         <Check className="w-3.5 h-3.5 text-[#C9A45C]" aria-hidden="true" />
                         <span>Copied</span>
                       </>
                     ) : (
                       <>
-                        <Mail className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>Copy</span>
+                        <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Copy Number</span>
                       </>
                     )}
                   </button>
@@ -835,6 +934,13 @@ export default function App() {
       <CaseStudyModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
+        onInquire={(topic) => openInquiry(topic)}
+        onOpenFullReport={() => setReportOpen(true)}
+      />
+
+      <BusinessReportViewer
+        isOpen={reportOpen}
+        onClose={() => setReportOpen(false)}
         onInquire={(topic) => openInquiry(topic)}
       />
 

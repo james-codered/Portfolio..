@@ -74,11 +74,15 @@ export const PROFILE_CONFIG = {
    * 1. Place your image file inside `/public/images/james-portrait.jpg`
    * 2. Set portraitImage to `'/images/james-portrait.jpg'`
    */
-  portraitImage: '',
+  portraitImage: '/assets/aistudio/file_00000000889c821092dcfba8970dfe1f_137db97d.png',
   portraitAlt: 'James Samuel — AI-Powered Digital Assistant',
   contact: {
-    email: 'your-email@example.com',
-    emailConfigured: false,
+    email: 'jamessamuelsamuel4@gmail.com',
+    emailConfigured: true,
+    phone: '09135394436',
+    phoneConfigured: true,
+    whatsapp: '09135394436',
+    whatsappConfigured: true,
     contraUrl: 'https://contra.com/your-profile',
     contraLabel: 'contra.com/your-profile',
     contraConfigured: false,
@@ -435,3 +439,199 @@ export const TOOLS_WORKFLOW: ToolItem[] = [
     usage: 'Connecting practical tasks such as order calculations, Sheets logging, and emails.',
   },
 ];
+
+export interface ReportFindingRow {
+  area: string;
+  sourceArtifact: string;
+  observedGap: string;
+  structuredStandard: string;
+}
+
+export interface ReportChallenge {
+  id: string;
+  title: string;
+  evidenceSource: string;
+  operationalImpact: string;
+}
+
+export interface ReportRecommendation {
+  id: string;
+  challengeRef: string;
+  actionTitle: string;
+  implementationSteps: string[];
+  toolsRequired: string;
+  reviewCheck: string;
+}
+
+export const BUSINESS_REPORT_CASE_STUDY = {
+  classification: 'Independent Demonstration Project · Not Verified Client Work',
+  reportTitle: 'Digital Operations & Document Workflow Review',
+  reportSubtitle:
+    'A structured business analysis demonstrating document evaluation, problem identification, and practical operational recommendations.',
+  preparedBy: 'James Samuel — AI-Powered Digital Assistant',
+  evidenceBasis:
+    'Portfolio project documentation, sample deliverables, and workflow specifications in this workspace (Projects 01–06).',
+  executiveSummary: [
+    'Small teams and independent operators frequently lose momentum not because their core work is flawed, but because everyday operational records—PDF reports, spreadsheets, internal guides, task lists, and incoming orders—are scattered across inconsistent formats.',
+    'This independent demonstration report examines six core digital assistance workflows documented in James Samuel’s portfolio: multi-page PDF review, vendor ledger formatting, operating guide typography, research brief synthesis, weekly administrative tracking, and a four-step order-processing workflow.',
+    'Across these materials, four recurring friction points emerge: dense unindexed documents that slow decision-making, unstandardized spreadsheet entries that invite calculation mistakes, fragmented task follow-ups, and repetitive manual copying of order records into tracking sheets and emails.',
+    'The recommendations presented below focus on practical, low-overhead fixes—standardized templates, formula-backed spreadsheets, centralized weekly trackers, and targeted n8n automation—paired with mandatory human review before final delivery.',
+  ],
+  backgroundAndScope: {
+    purpose:
+      'To demonstrate how business and operational documents can be analyzed systematically, translated into plain-English findings, and converted into realistic recommendations suitable for freelance clients and small business owners.',
+    scopeItems: [
+      'Document & PDF Review Workflow (Project 01 & Project 03 artifacts)',
+      'Structured Data & Operations Ledger Sample (Project 02 — 4 standardized records)',
+      'Topic Research Brief Format (Project 04 comparison structure)',
+      'Weekly Administrative Task Tracker (Project 05 schedule layout)',
+      'Order-to-Google-Sheets Automation Workflow (Project 06 — 4-node n8n sequence)',
+    ],
+    evidenceNote:
+      'All observations in this report are drawn strictly from the demonstration deliverables and workflow designs presented in this portfolio. No external client company, private revenue figure, or unverified outcome has been invented.',
+  },
+  analysisAndFindings: {
+    intro:
+      'Reviewing the six workflow artifacts side-by-side shows a clear pattern: operational friction rarely requires expensive software to resolve. Most bottlenecks stem from missing structure between how information enters a workflow and how it is stored or shared.',
+    matrix: [
+      {
+        area: 'Long-Form Document & PDF Review',
+        sourceArtifact: 'Project 01 — Business Review Report Format',
+        observedGap:
+          'Dense multi-page PDFs mix background context with key action items, forcing readers to scan entire files to locate core takeaways.',
+        structuredStandard:
+          'Separate executive summary from supporting observations, number every section, and cross-check extracted facts against source pages.',
+      },
+      {
+        area: 'Vendor & Order Record Keeping',
+        sourceArtifact: 'Project 02 — Operations Ledger Sample (REC-104 to REC-107)',
+        observedGap:
+          'Inconsistent date formats, manual multiplication of quantity and unit cost, and mixed status notes increase error risk.',
+        structuredStandard:
+          'Enforce uniform ISO dates (YYYY-MM-DD), tabular currency alignment, formula-driven line totals, and separated status columns.',
+      },
+      {
+        area: 'Internal Guides & Formatting',
+        sourceArtifact: 'Project 03 — Standard Operating Guide Sample',
+        observedGap:
+          'Draft notes written in plain emails lack heading hierarchy, consistent margins, and clear file-naming conventions.',
+        structuredStandard:
+          'Apply unified H1–H3 styles, numbered sections, checklist bullets, and export-ready DOCX/PDF layouts.',
+      },
+      {
+        area: 'Online Information Gathering',
+        sourceArtifact: 'Project 04 — Topic Research Brief Sample',
+        observedGap:
+          'Open browser tabs and ungrouped notes make side-by-side tool or competitor comparisons hard to evaluate quickly.',
+        structuredStandard:
+          'Compile a brief lead summary, consistent comparison criteria, and direct primary-source references.',
+      },
+      {
+        area: 'Weekly Task & Admin Coordination',
+        sourceArtifact: 'Project 05 — Weekly Admin Tracker Sample',
+        observedGap:
+          'Recurring tasks (folder cleanup, invoice logs, Friday checklists) tracked in chat threads are easily overlooked.',
+        structuredStandard:
+          'Group tasks by weekly review window (Monday/Wednesday/Friday) with explicit completion states.',
+      },
+      {
+        area: 'Incoming Order Handling',
+        sourceArtifact: 'Project 06 — Practical Order Processing Flow (n8n)',
+        observedGap:
+          'Manually re-typing order details, calculating totals, appending rows to Sheets, and drafting confirmation emails introduces transcription errors.',
+        structuredStandard:
+          'Connect a four-step workflow: Form/Webhook Trigger -> Total Calculation -> Google Sheets Append -> Email Notification.',
+      },
+    ] as ReportFindingRow[],
+  },
+  identifiedChallenges: [
+    {
+      id: 'C1',
+      title: 'High Reading Overhead in Unstructured Documents & PDFs',
+      evidenceSource: 'Observed in Project 01 & Project 03 document workflows',
+      operationalImpact:
+        'When key decisions, observations, and next steps are buried inside unformatted text or long PDFs, stakeholders spend unnecessary time hunting for facts or misread priorities.',
+    },
+    {
+      id: 'C2',
+      title: 'Manual Calculation & Inconsistent Schema in Spreadsheets',
+      evidenceSource: 'Observed in Project 02 Operations Ledger design',
+      operationalImpact:
+        'Mixed date styles, free-text notes inside numeric columns, and hand-calculated totals prevent reliable sorting, filtering, and quick verification.',
+    },
+    {
+      id: 'C3',
+      title: 'Fragmented Tracking of Recurring Administrative Tasks',
+      evidenceSource: 'Observed in Project 05 Weekly Admin Tracker scope',
+      operationalImpact:
+        'Without a single weekly schedule showing task status and ownership, routine maintenance—such as updating vendor logs or organizing client folders—depends on memory.',
+    },
+    {
+      id: 'C4',
+      title: 'Repetitive Manual Handoff Between Orders, Spreadsheets, and Email',
+      evidenceSource: 'Observed in Project 06 Order-to-Sheets automation flow',
+      operationalImpact:
+        'Copying order quantities, computing subtotals and handling fees by hand, logging rows into Google Sheets, and writing individual confirmation emails wastes time and invites typos.',
+    },
+  ] as ReportChallenge[],
+  practicalRecommendations: [
+    {
+      id: 'R1',
+      challengeRef: 'Addresses C1 — Document & PDF Overhead',
+      actionTitle: 'Adopt a Two-Tier Document & PDF Summary Standard',
+      implementationSteps: [
+        'Use AI-assisted synthesis (Claude or ChatGPT) to map headings and extract candidate key points from long supplied PDFs.',
+        'Manually verify every extracted figure, date, and claim against the original document pages.',
+        'Deliver a short Executive Summary up front, followed by numbered thematic sections in Google Docs or DOCX/PDF.',
+      ],
+      toolsRequired: 'PDF tools, Claude / ChatGPT, Google Docs',
+      reviewCheck: 'Confirm zero unverified claims and clean print/PDF pagination before sharing.',
+    },
+    {
+      id: 'R2',
+      challengeRef: 'Addresses C2 — Spreadsheet Consistency',
+      actionTitle: 'Standardize Spreadsheet Columns and Formula Totals',
+      implementationSteps: [
+        'Lock column order (Record ID, Vendor, Category, ISO Date, Quantity, Unit Cost, Line Total, Status).',
+        'Replace hand-typed totals with spreadsheet formulas and apply right-aligned tabular number formatting.',
+        'Keep status indicators standardized (e.g., Verified, Pending Review) rather than mixing notes into status cells.',
+      ],
+      toolsRequired: 'Google Sheets or Microsoft Office-compatible XLSX',
+      reviewCheck: 'Spot-check formula ranges and test column sorting from low-to-high and by date.',
+    },
+    {
+      id: 'R3',
+      challengeRef: 'Addresses C3 — Recurring Admin Friction',
+      actionTitle: 'Centralize Weekly Routine Tasks into a Fixed-Window Tracker',
+      implementationSteps: [
+        'List recurring weekly tasks once and assign each to a clear day window (e.g., Monday folder filing, Wednesday log update, Friday checklist).',
+        'Review open items at the start and end of each week using clear states (Scheduled, In Progress, Completed).',
+      ],
+      toolsRequired: 'Google Sheets, Google Docs',
+      reviewCheck: 'Confirm every recurring task has a defined target day and clear file location.',
+    },
+    {
+      id: 'R4',
+      challengeRef: 'Addresses C4 — Manual Order Transcription',
+      actionTitle: 'Deploy Lightweight 4-Step Order-to-Sheets Automation',
+      implementationSteps: [
+        'Capture incoming orders through a structured form or webhook with fixed quantity and unit-price fields.',
+        'Use an n8n function step to calculate line subtotals, handling fees, and final totals consistently.',
+        'Append the formatted record directly to Google Sheets and trigger an automated confirmation email notification.',
+      ],
+      toolsRequired: 'n8n, Google Sheets, SMTP / Email node',
+      reviewCheck: 'Run test submissions with sample quantities and periodically audit logged Sheet rows.',
+    },
+  ] as ReportRecommendation[],
+  limitationsAndAssumptions: [
+    'Demonstration Status: This report is an independent demonstration project prepared from portfolio workflow specifications and sample records, not a commissioned audit of an external company.',
+    'No Fabricated Metrics: Time savings, cost reductions, or revenue percentages are intentionally omitted because actual gains depend on a client’s real document volume and order frequency.',
+    'Human-in-the-Loop Requirement: AI tools (ChatGPT and Claude) assist with structuring and drafting, but final accuracy depends on manual human verification against primary source documents.',
+    'Automation Dependencies: The four-step n8n order workflow assumes consistent incoming form fields, active Google Sheets permissions, and reliable email delivery credentials.',
+  ],
+  conclusion: [
+    'Effective digital support does not require complex enterprise software or overstated AI promises. As demonstrated across these six portfolio workflows, reliable results come from clear document structure, clean spreadsheet discipline, predictable administrative tracking, and focused automation where repetitive steps occur.',
+    'By pairing modern AI-assisted workflows with careful manual review, James Samuel helps individuals and small businesses turn disorganized files and routine digital tasks into dependable, ready-to-use deliverables.',
+  ],
+};
+

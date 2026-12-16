@@ -184,6 +184,11 @@ export function InquiryModal({ isOpen, initialTopic = '', onClose }: InquiryModa
               </a>
             )}
           </div>
+
+          <p className="text-xs text-[#52555C] pt-2 border-t border-[#E0DBD0]">
+            Direct contact: <span className="font-medium text-[#141517]">{PROFILE_CONFIG.contact.email}</span> · Phone / WhatsApp:{' '}
+            <span className="font-mono text-[#141517]">{PROFILE_CONFIG.contact.whatsapp}</span>
+          </p>
         </div>
       </div>
     </div>
